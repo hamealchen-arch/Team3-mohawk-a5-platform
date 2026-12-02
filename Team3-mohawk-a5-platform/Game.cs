@@ -55,8 +55,8 @@ namespace MohawkGame2D
             Draw.Rectangle(400, 550, 250, 50);
             Draw.Rectangle(600, 50, 50, 550); //REALLY big long path going up
             Draw.Rectangle(650, 50, 400, 50);
-            Draw.Rectangle(1050, 50, 50, 150); //top-right-most part ⭐⭐⭐
-            Draw.Rectangle(750, 200, 350, 50);
+            Draw.Rectangle(1050, 50, 50, 200); //top-right-most part ⭐⭐⭐
+            Draw.Rectangle(750, 200, 300, 50);
             Draw.Rectangle(700, 200, 50, 300);
             Draw.Rectangle(700, 500, 150, 40); //starts being 40 px tall
             Draw.Rectangle(850, 380, 40, 160); //this one is 40 px wide
