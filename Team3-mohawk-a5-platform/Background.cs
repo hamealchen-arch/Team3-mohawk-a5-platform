@@ -1,5 +1,4 @@
-﻿// Include the namespaces (code libraries) you need below.
-using Raylib_cs;
+﻿using Raylib_cs;
 using System;
 using System.Data;
 using System.Numerics;
@@ -127,12 +126,12 @@ namespace MohawkGame2D
             Draw.Rectangle(0, 400, 800, 600);
 
             //red lines
-            Draw.SetFillColor(255, 0, 0);
+            Draw.SetFillColor(255, 75, 75);
             Draw.Rectangle(0, 400, 800, 60);
 
 
             //draw black square top
-            Draw.SetFillColor(0, 0, 0);
+            Draw.SetFillColor(50, 50, 50);
             Draw.Square(0, 410, 20);
             Draw.Square(40, 410, 20);
             Draw.Square(80, 410, 20);
@@ -157,7 +156,7 @@ namespace MohawkGame2D
 
 
             //draw white square top
-            Draw.SetFillColor(255, 255, 255);
+            Draw.SetFillColor(200, 200, 200);
             Draw.Square(20, 410, 20);
             Draw.Square(60, 410, 20);
             Draw.Square(100, 410, 20);
@@ -181,7 +180,7 @@ namespace MohawkGame2D
 
 
             //draw white square bottom
-            Draw.SetFillColor(255, 255, 255);
+            Draw.SetFillColor(200, 200, 200);
             Draw.Square(0, 430, 20);
             Draw.Square(40, 430, 20);
             Draw.Square(80, 430, 20);
@@ -206,7 +205,7 @@ namespace MohawkGame2D
 
 
             //draw black square bottom
-            Draw.SetFillColor(0, 0, 0);
+            Draw.SetFillColor(50, 50, 50);
             Draw.Square(20, 430, 20);
             Draw.Square(60, 430, 20);
             Draw.Square(100, 430, 20);
@@ -228,12 +227,37 @@ namespace MohawkGame2D
             Draw.Square(740, 430, 20);
             Draw.Square(780, 430, 20);
 
+            //wall creaks
+            Draw.SetLineSize(2);
+            Draw.SetFillColor(0, 0, 0);
+            Draw.Line(20, 600, 30, 530);
+            Draw.SetLineSize(5);
+            Draw.Line(80, 480, 30, 530);
+            Draw.Line(30, 530, 50, 550);
+            Draw.SetLineSize(7);
+            Draw.Line(50, 550, 100, 500);
+            Draw.Line(50, 550, 80, 590);
+            Draw.SetLineSize(4);
+            Draw.Line(600, 500, 450, 520);
+            Draw.Line(400, 550, 450, 520);
+            Draw.Line(400, 550, 500, 600);
+            Draw.Line(400, 550, 350, 500);
+            Draw.SetLineSize(5);
+            Draw.Line(790, 490, 640, 540);
+            Draw.Line(640, 540, 520, 550);
+            Draw.Line(500, 600, 520, 550);
+
+            Draw.Line(200, 40, 340, 60);
+            Draw.Line(260, 20, 200, 40);
+            Draw.Line(340, 60, 450, 50);
+            Draw.Line(450, 50, 500, 120);
+            Draw.Line(260, 20, 300, 10);
 
             //wall decore
-
+            Draw.SetLineSize(0);
+            Draw.SetFillColor(255, 0, 0);
             Draw.Triangle(80, 150, 20, 130, 80, 100);
             Draw.Rectangle(80, 120, 90, 20);
-            Draw.Circle(90, 130, 20);
             Draw.Circle(200, 129, 10);
             Draw.Circle(230, 132, 10);
             Draw.Circle(245, 135, 10);
@@ -278,6 +302,9 @@ namespace MohawkGame2D
             Draw.SetFillColor(0, 0, 0);
             Draw.Circle(480, 90, 3);
             Draw.Circle(520, 95, 3);
+            Draw.SetLineSize(0);
+            Draw.SetFillColor(255, 0, 0);
+            Draw.Circle(500, 100, 6);
 
 
             //body
