@@ -252,17 +252,43 @@ namespace MohawkGame2D
             Draw.Line(340, 60, 450, 50);
             Draw.Line(450, 50, 500, 120);
             Draw.Line(260, 20, 300, 10);
+            Draw.Line(200, 40, 170, 60);
+            Draw.Line(170, 60, 150, 100);
+            Draw.Line(150, 100, 200, 120);
+            Draw.Line(340, 60, 300, 70);
+            Draw.Line(300, 70, 250, 100);
+            Draw.Line(250, 100, 400, 150);
+            Draw.Line(400, 150, 500, 120);
+            Draw.Line(200, 40, 100, 100);
+            Draw.Line(100, 100, 80, 150);
 
             //wall decore
             Draw.SetLineSize(0);
-            Draw.SetFillColor(255, 0, 0);
+            Draw.SetFillColor(220, 50, 50);
             Draw.Triangle(80, 150, 20, 130, 80, 100);
             Draw.Rectangle(80, 120, 90, 20);
+
+            Draw.SetFillColor(200, 50, 50);
             Draw.Circle(200, 129, 10);
             Draw.Circle(230, 132, 10);
             Draw.Circle(245, 135, 10);
             Draw.Circle(270, 180, 10);
             Draw.Circle(290, 230, 10);
+
+            Draw.Circle(290, 270, 50);
+            Draw.Circle(290, 300, 40);
+            Draw.Circle(290, 330, 30);
+            Draw.Circle(290, 390, 20);
+            Draw.Circle(290, 420, 10);
+            Draw.Circle(290, 450, 5);
+            Draw.Circle(300, 350, 20);
+            Draw.Circle(310, 230, 30);
+            Draw.Circle(250, 320, 40);
+
+            Draw.Circle(80, 147, 5);
+            Draw.Circle(85, 145, 5);
+            Draw.Circle(90, 145, 5);
+            Draw.Circle(70, 145, 5);
 
 
 
