@@ -7,7 +7,7 @@ namespace MohawkGame2D
     public class Jumpscare
     {
         Texture2D FREDDY;
-        public void Setuop()
+        public void Setup()
         {
             FREDDY = Graphics.LoadTexture("Assets/FREDDY.png");
         }
