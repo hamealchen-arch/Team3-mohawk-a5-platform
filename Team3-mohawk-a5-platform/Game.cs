@@ -16,6 +16,10 @@ namespace MohawkGame2D
         /// </summary>
         int locX = 50; //MEANS THE LOCATION ON THE X-AXIS
         int locY = 50; //MEANS THE LOCATION ON THE Y-AXIS
+        int player_size = 26; //26px because that my fav number 🤑
+        int warning = 100;
+        int console_ticker = 1; //Tickers up
+        int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
 
 
 
@@ -51,10 +55,10 @@ namespace MohawkGame2D
         public void Moist_Carpet() //this is a function that builds carpets, based on concept
         {
             Draw.SetFillColor(172, 149, 49); //brown moist carpet
-            Draw.SetLineSize(0); //removes outline
+            Draw.SetLineSize(1); //removes outline
 
             
-
+            //location_XY, size_XY
 
             Draw.Rectangle(0, 0, 150, 150); //starting top-left square ⭐
             Draw.Rectangle(50, 150, 200, 75); //path attached to bottom of that square
@@ -88,7 +92,7 @@ namespace MohawkGame2D
 
 
 
-            Draw.SetFillColor(111, 11, 11);
+            Draw.SetFillColor(111 - warning, 111 + warning, 11);
             Draw.Rectangle(500, 500, 500, 500);
 
         }
@@ -103,7 +107,7 @@ namespace MohawkGame2D
         {
             Draw.SetFillColor(6, 7, 67); //dark-blue
 
-            Draw.Rectangle(locX, locY, 26, 26); //26px because that my fav number 🤑
+            Draw.Rectangle(locX, locY, player_size, player_size);
 
 
         }
@@ -112,16 +116,59 @@ namespace MohawkGame2D
 
         public void Collision_Detection()
         {
-            
-            if ((locX < 150 && locY < 150) == false)
+
+            if
+                ( 
+                (locX > -13 && locY > -13 && locX < 150-player_size && locY < 150-player_size) == false //if player NOT in starting cubby
+                &&
+                (locX >= 50 && locY >= 150-player_size && locX <= 150-player_size && locY <= 150) == false //if player NOT in-between
+                &&
+                (locX > 50 && locY > 150 && locX < 250-player_size && locY < 225-player_size) == false //if player NOT in 2nd rectangle
+                &&
+                (locX >= 250-player_size && locY >= 150 && locX <= 250 && locY <= 225-player_size) == false //if player NOT in-between
+                &&
+                (locX > 250 && locY > 0 && locX < 325-player_size && locY < 225-player_size) == false //if player NOT in 3rd rectangle
+                )
             {
-                //locX = 26;
-                //locY = 26;
+                Console.Out.WriteLine("not on carpet!! D:< ");
+                warning = -100;
+                locX = 26;
+                locY = 26;
+            }
+
+            else
+            {
+                if (console_ticker > console_cooldown)
+                {
+                    
+                    Console.WriteLine("safe :DDD Current-Coords: " + locX.ToString() + ", " + locY.ToString());
+                    console_ticker = 1;
+                }
+                warning = 100;
+                console_ticker++;
             }
 
 
 
-            if ((locX > 475 && locY > 475 && locX < 1000 && locY < 1000) == true)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            //the below code is just regarding the red square
+            if ((locX > 500-player_size && locY > 500-player_size && locX < 1000 && locY < 1000) == true)
             {
                 locX = 26;
                 locY = 26;
