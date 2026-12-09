@@ -2,9 +2,24 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Team3_mohawk_a5_platform
+namespace MohawkGame2D
 {
-    internal class sounds
+    public class sounds
     {
+
+
+        public void Setup()
+        {
+            Audio.LoadSound ("Assets/07.Jumpscare (Fredbear).mp3");
+            Audio.LoadSound("Assets/Erie Ambience largesca.mp3");
+            Audio.LoadSound("Assets/3-22.Item.mp3");
+        }
+
+
+        public void Update()
+        {
+
+        }
+
     }
 }
