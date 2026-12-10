@@ -17,7 +17,7 @@ namespace MohawkGame2D
         Texture2D Shading;
         public void Setup()
         {
-            Window.SetSize(800, 600);
+            Window.SetSize(1200, 800);
             Window.ClearBackground(222, 199, 99);
 
             Paperpals = Graphics.LoadTexture("Assets/paper pals.png");
