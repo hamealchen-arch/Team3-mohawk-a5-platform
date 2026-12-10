@@ -4,16 +4,16 @@ using System.Text;
 
 namespace MohawkGame2D
 {
-    public class sounds
+    public class Sounds
     {
-        Sound jumpscare;
+        Sound jumpscares;
         Sound background;
         Sound win;
 
 
         public void Setup()
         {
-            jumpscare = Audio.LoadSound ("Assets/07.Jumpscare (Fredbear).mp3");
+            jumpscares = Audio.LoadSound ("Assets/07.Jumpscare (Fredbear).mp3");
             background = Audio.LoadSound("Assets/Erie Ambience largesca.mp3");
             win = Audio.LoadSound("Assets/3-22.Item.mp3");
         }
@@ -21,9 +21,19 @@ namespace MohawkGame2D
 
         public void Update()
         {
+            Audio.Play(jumpscares);
+
+
+        }
+
+        public void Playbg()
+        {
             Audio.Play(background);
+        }
 
-
+        public void Playwin()
+        {
+            Audio.Play(win);
         }
 
     }
