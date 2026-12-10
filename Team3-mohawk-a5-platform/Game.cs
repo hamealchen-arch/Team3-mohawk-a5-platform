@@ -17,11 +17,14 @@ namespace MohawkGame2D
         int locX = 50; //MEANS THE LOCATION ON THE X-AXIS
         int locY = 50; //MEANS THE LOCATION ON THE Y-AXIS
         int player_size = 20; //set the player size in px
-        int warning = 100;
         int console_ticker = 1; //Tickers up
         int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
         bool sprinting = false;
-        
+        bool invincibility = false; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
+        bool visible_box = false; //SET THIS TO TRUE IF YOU WANT TO GET NOTFIED WHEN YOU GO OUT OF BOUNDS
+
+        int warning = 100;
+
 
         public void Setup()
         {
@@ -58,7 +61,7 @@ namespace MohawkGame2D
             if (sprinting == true)
             {
                 Text.Size = 50;
-                Text.Draw("Toggle Sprint: ON", 520, 650);
+                Text.Draw("Toggle Sprint: ON", 520, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 6;
                 if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 6;
                 if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 6;
@@ -67,7 +70,7 @@ namespace MohawkGame2D
             else if (sprinting == false)
             {
                 Text.Size = 40;
-                Text.Draw("Toggle Sprint: OFF", 570, 650);
+                Text.Draw("Toggle Sprint: OFF", 570, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 2;
                 if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 2;
                 if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 2;
@@ -76,7 +79,7 @@ namespace MohawkGame2D
 
 
 
-        }
+        } //end update
 
 
         public void Moist_Carpet() //this is a function that builds carpets, based on concept
@@ -94,20 +97,14 @@ namespace MohawkGame2D
             Draw.Rectangle(325, 0, 125, 50);
             Draw.Rectangle(450, 0, 60, 400); //big long path going down
             Draw.Rectangle(390, 300, 60, 150); //connecting part slightly longer than it needs to be to give the player more leeway near the beginning
-            
-
-            Draw.SetFillColor(131, 13, 131); //RECTANGLES BEYOND THIS POINT DO NOT HAVE COLLISION DETECTION PROPERLY SET UP YET
-            //Purple Guy peed on the carpets chat 🗣🔥🔥🔥
-
-
             Draw.Rectangle(100, 400, 290, 50); //the player follows left, this point onwards the path is <=50px
             Draw.Rectangle(50, 400, 50, 150);
             Draw.Rectangle(100, 500, 50, 200);
-
+            
             Draw.Rectangle(100, 700, 250, 50); //bottom-left-most part ⭐⭐
             Draw.Rectangle(300, 650, 100, 50); //this and the part below are sandwiched🥪 between two larger parts to make it look like a staircase👠
             Draw.Rectangle(350, 600, 100, 50); //this and the part above are sandwiched🥪 between two larger parts to make it look like a staircase👠
-            Draw.Rectangle(400, 550, 250, 50);
+            Draw.Rectangle(400, 550, 250, 50); //13th rectangle
             Draw.Rectangle(600, 50, 50, 550); //REALLY big long path going up
             Draw.Rectangle(650, 50, 400, 50);
 
@@ -127,9 +124,9 @@ namespace MohawkGame2D
 
 
             Draw.SetFillColor(111 - warning, 111 + warning, 11, 127);
-            Draw.Rectangle(500, 500, 500, 500);
+            Draw.Rectangle(500, 700, 500, 500);
 
-        }
+        } //end moist carpet
 
 
 
@@ -144,7 +141,7 @@ namespace MohawkGame2D
             Draw.Rectangle(locX, locY, player_size, player_size);
 
 
-        }
+        } //end the player
 
 
 
@@ -172,43 +169,79 @@ namespace MohawkGame2D
                 (locX >= 450-player_size && locY >= 300 && locX <= 450 && locY <= 400-player_size) == false //NOT between 5/6
                 &&
                 (locX >= 390 && locY >= 300 && locX <= 450-player_size && locY <= 450-player_size) == false //NOT 6th rectangle
+                &&
+                (locX >= 50 && locY >= 400 && locX <= 450-player_size && locY <= 450-player_size) == false //NOT 7th rectangle & a bit of the 6/8th
+                &&
+                (locX >= 50 && locY >= 400 && locX <= 100-player_size && locY <= 550-player_size) == false //NOT 8th rectangle
+                &&
+                (locX >= 50 && locY >= 500 && locX <= 150-player_size && locY <= 550-player_size) == false //NOT between 8/9
+                &&
+                (locX >= 100 && locY >= 500 && locX <= 150-player_size && locY <= 750-player_size) == false //NOT 9th rectangle & a bit of the 10th
+                &&
+                (locX >= 100 && locY >= 700 && locX <= 350-player_size && locY <= 750-player_size) == false //NOT 10th rectangle
+                &&
+                (locX >= 300 && locY >= 650 && locX <= 350-player_size && locY <= 750-player_size) == false //NOT between 10/11
+                &&
+                (locX >= 300 && locY >= 650 && locX <= 400-player_size && locY <= 700-player_size) == false //NOT 11th rectangle
+                &&
+                (locX >= 350 && locY >= 600 && locX <= 400-player_size && locY <= 700-player_size) == false //NOT between 11/12
+                &&
+                (locX >= 350 && locY >= 600 && locX <= 450-player_size && locY <= 650-player_size) == false //NOT 12th rectangle
+                &&
+                (locX >= 400 && locY >= 550 && locX <= 450-player_size && locY <= 650-player_size) == false //NOT between 12/13
+                &&
+                (locX >= 400 && locY >= 550 && locX <= 650-player_size && locY <= 600-player_size) == false //NOT 13th rectangle & a bit of the 14th
+                &&
+                (locX >= 600 && locY >= 50 && locX <= 650-player_size && locY <= 600-player_size) == false //NOT 14th rectangle, the longest one in the middle of the map
+                &&
+                (locX >= 600 && locY >= 50 && locX <= 1100-player_size && locY <= 100-player_size) == false //NOT 15th rectangle, and the places between 14/15/16
+                &&
+                (locX >= 1050 && locY >= 50 && locX <= 1100-player_size && locY <= 250-player_size) == false //NOT 16th rectangle
+                &&
+                (locX >= 700 && locY >= 200 && locX <= 1100-player_size && locY <= 250-player_size) == false //NOT 17th rectangle, and the place between 16/17/18
+                &&
+                (locX >= 700 && locY >= 200 && locX <= 750-player_size && locY <= 540-player_size) == false //NOT 18th rectangle & a bit of the 19th
+                &&
+                (locX >= 700 && locY >= 500 && locX <= 890-player_size && locY <= 540-player_size) == false //NOT 19th rectangle & a bit of the 20th
+                &&
+                (locX >= 850 && locY >= 340 && locX <= 890-player_size && locY <= 540-player_size) == false //not 20th rectangle i think? connects 19/20/21
+                &&
+                (locX >= 850 && locY >= 340 && locX <= 1050-player_size && locY <= 380-player_size) == false //NOT 21th rectangle & a bit of the 22nd
+                &&
+                (locX >= 1010 && locY >= 340 && locX <= 1050-player_size && locY <= 540-player_size) == false //NOT 22th rectangle & a bit of the 23rd
+                &&
+                (locX >= 1010 && locY >= 500 && locX <= 1090-player_size && locY <= 540-player_size) == false //NOT 24th rectangle, and maybe something else idk
+                &&
+                (locX >= 1060 && locY >= 500 && locX <= 1090-player_size && locY <= 800-player_size) == false //NOT 25th rectangle, and maybe something else idk
+                &&
+                (locX >= 1040 && locY >= 660) == false //IF PLAYER NOT AT THE END!!!
                 )
+
+
+
 
 
             {
                 Console.Out.WriteLine("not on carpet!! D:< " + locX.ToString() + ", " + locY.ToString());
                 warning = -100;
-                //locX = 26;
-                //locY = 26;
+                if (invincibility == false)
+                {
+                    locX = 26;
+                    locY = 26;
+                }
             }
 
             else
             {
                 if (console_ticker > console_cooldown)
                 {
-                    
                     Console.WriteLine("safe :DDD Current-Coords: " + locX.ToString() + ", " + locY.ToString());
                     console_ticker = 1;
                 }
                 warning = 100;
                 console_ticker++;
             }
-
-
-
-
-
-
-
-
-
-            //the below code is just regarding the red square
-            if ((locX > 500-player_size && locY > 500-player_size && locX < 1000 && locY < 1000) == true)
-            {
-                locX = 26;
-                locY = 26;
-            }
-        }
+        } //end collision detection
 
     }
 
