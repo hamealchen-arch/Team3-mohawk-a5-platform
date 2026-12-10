@@ -11,6 +11,7 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
+        Background background = new Background();
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -24,6 +25,8 @@ namespace MohawkGame2D
             Window.SetTitle("One Maze at Fredrooms 🐻");
 
             Window.SetSize(1200, 800);
+
+            background.Setup();
         }
 
         /// <summary>
@@ -32,6 +35,8 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(222, 199, 99); //yellow backrooms background because yes 🤑🚢🎅🏾(we can change this later)(keep)
+
+            background.Update();
 
             Moist_Carpet();
             The_Player(locX, locY);
