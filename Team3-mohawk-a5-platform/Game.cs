@@ -12,6 +12,7 @@ namespace MohawkGame2D
     public class Game
     {
         Background background = new Background();
+        Fun fun = new Fun();
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -39,6 +40,10 @@ namespace MohawkGame2D
             background.Setup();
 
             jumpscare.Setup();
+            
+            fun.Setup();
+
+
         }
 
         /// <summary>
@@ -89,6 +94,7 @@ namespace MohawkGame2D
 
             if (sprinting == true)
             {
+                Text.Color = Color.Green;
                 Text.Size = 50;
                 Text.Draw("Toggle Sprint: ON", 520, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 6;
@@ -98,6 +104,7 @@ namespace MohawkGame2D
             }
             else if (sprinting == false)
             {
+                Text.Color = Color.Red;
                 Text.Size = 40;
                 Text.Draw("Toggle Sprint: OFF", 570, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 2;
@@ -110,11 +117,22 @@ namespace MohawkGame2D
 
         } //end update
 
-
         public void Moist_Carpet() //this is a function that builds carpets, based on concept
         {
+            //comupter screen
+            Draw.SetLineColor(25, 25, 25);
+            Draw.SetFillColor(25, 25, 25);
+            Draw.Rectangle(530, 605, 510, 500);
+            Draw.Rectangle(525, 604 , 510, 500);
+            Draw.Rectangle(520, 603, 510, 500);
+            Draw.Rectangle(515, 602, 510, 500);
+            Draw.Rectangle(510, 601, 510, 500);
+            Draw.SetLineColor(50, 50, 50);
+            Draw.SetFillColor(0, 0, 0);
+            Draw.Rectangle(495, 600, 510, 500);
+
             Draw.SetFillColor(172, 149, 49); //brown moist carpet
-            Draw.SetLineSize(1); //removes outline
+            Draw.SetLineSize(0); //removes outline
             
 
             
@@ -153,11 +171,22 @@ namespace MohawkGame2D
 
 
             Draw.SetFillColor(111 - warning, 111 + warning, 11, 127);
-            Draw.Rectangle(500, 700, 500, 500);
+            Draw.Rectangle(500, 605, 500, 500);
+
+
+
+
+            //conrol instructions
+            Text.Color = Color.White;
+            Text.Size = 40;
+            Text.Draw("MOVE, w,a,s,d", 530, 620);
+            Text.Draw("SPRINT, left-shift", 530, 660);
+
+            fun.update();
 
         } //end moist carpet
 
-
+       
 
 
 
@@ -274,6 +303,7 @@ namespace MohawkGame2D
                 console_ticker++;
             }
         } //end collision detection
+
 
     }
 

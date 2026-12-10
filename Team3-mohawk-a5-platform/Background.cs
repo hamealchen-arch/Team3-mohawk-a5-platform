@@ -2,6 +2,7 @@
 using System;
 using System.ComponentModel.Design;
 using System.Data;
+using System.IO;
 using System.Numerics;
 
 // The namespace your code is in.
@@ -14,6 +15,9 @@ namespace MohawkGame2D
     {
         Texture2D Paperpals;
         Texture2D Blood;
+        Texture2D Clock;
+        Texture2D Moreblood;
+        Texture2D wall;
         Texture2D Shading;
         public void Setup()
         {
@@ -25,6 +29,12 @@ namespace MohawkGame2D
             Blood = Graphics.LoadTexture("Assets/blood.png");
 
             Shading = Graphics.LoadTexture("Assets/shading.png");
+
+            Clock = Graphics.LoadTexture("assets/clocks.png");
+
+            Moreblood = Graphics.LoadTexture("assets/more blood.png");
+
+            wall = Graphics.LoadTexture("assets/wall.png");
 
         }
 
@@ -310,6 +320,12 @@ namespace MohawkGame2D
             Graphics.Draw(Paperpals, 400, 50);
 
             Graphics.Draw(Blood, 0, 250);
+
+            Graphics.Draw(Clock, 0, 0);
+
+            Graphics.Draw(wall, 0, 0);
+
+            Graphics.Draw(Moreblood, 0, 0);
 
             //breaks background to trun black
             //Graphics.Draw(Shading, 0, 0);
