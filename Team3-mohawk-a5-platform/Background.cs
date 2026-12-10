@@ -239,6 +239,7 @@ namespace MohawkGame2D
 
             Graphics.Draw(Blood, 0, 0);
 
+            //breaks background to trun black
             //Graphics.Draw(Shading, 0, 0);
 
         }
