@@ -10,7 +10,7 @@ namespace MohawkGame2D
     /// <summary>
     ///     Your game code goes inside this class!
     /// </summary>
-    public class Game
+    public class Background
     {
         Texture2D Paperpals;
         Texture2D Blood;
