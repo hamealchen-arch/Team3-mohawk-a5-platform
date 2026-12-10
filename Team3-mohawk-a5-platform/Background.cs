@@ -1,5 +1,6 @@
 ﻿using Raylib_cs;
 using System;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Numerics;
 
@@ -11,11 +12,20 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
-
+        Texture2D Paperpals;
+        Texture2D Blood;
+        Texture2D Shading;
         public void Setup()
         {
             Window.SetSize(800, 600);
             Window.ClearBackground(222, 199, 99);
+
+            Paperpals = Graphics.LoadTexture("Assets/paper pals.png");
+
+            Blood = Graphics.LoadTexture("Assets/blood.png");
+
+            Shading = Graphics.LoadTexture("Assets/shading.png");
+
         }
 
         /// <summary>
@@ -132,27 +142,8 @@ namespace MohawkGame2D
 
             //draw black square top
             Draw.SetFillColor(50, 50, 50);
-            Draw.Square(0, 410, 20);
-            Draw.Square(40, 410, 20);
-            Draw.Square(80, 410, 20);
-            Draw.Square(120, 410, 20);
-            Draw.Square(160, 410, 20);
-            Draw.Square(200, 410, 20);
-            Draw.Square(240, 410, 20);
-            Draw.Square(280, 410, 20);
-            Draw.Square(320, 410, 20);
-            Draw.Square(360, 410, 20);
-            Draw.Square(400, 410, 20);
-            Draw.Square(440, 410, 20);
-            Draw.Square(480, 410, 20);
-            Draw.Square(520, 410, 20);
-            Draw.Square(560, 410, 20);
-            Draw.Square(600, 410, 20);
-            Draw.Square(640, 410, 20);
-            Draw.Square(680, 410, 20);
-            Draw.Square(720, 410, 20);
-            Draw.Square(760, 410, 20);
-            Draw.Square(800, 410, 20);
+            Draw.Rectangle(0, 410, 800, 40);
+
 
 
             //draw white square top
@@ -204,32 +195,9 @@ namespace MohawkGame2D
             Draw.Square(800, 430, 20);
 
 
-            //draw black square bottom
-            Draw.SetFillColor(50, 50, 50);
-            Draw.Square(20, 430, 20);
-            Draw.Square(60, 430, 20);
-            Draw.Square(100, 430, 20);
-            Draw.Square(140, 430, 20);
-            Draw.Square(180, 430, 20);
-            Draw.Square(220, 430, 20);
-            Draw.Square(260, 430, 20);
-            Draw.Square(300, 430, 20);
-            Draw.Square(340, 430, 20);
-            Draw.Square(380, 430, 20);
-            Draw.Square(420, 430, 20);
-            Draw.Square(460, 430, 20);
-            Draw.Square(500, 430, 20);
-            Draw.Square(540, 430, 20);
-            Draw.Square(580, 430, 20);
-            Draw.Square(620, 430, 20);
-            Draw.Square(660, 430, 20);
-            Draw.Square(700, 430, 20);
-            Draw.Square(740, 430, 20);
-            Draw.Square(780, 430, 20);
-
             //wall creaks
             Draw.SetLineSize(2);
-            Draw.SetFillColor(0, 0, 0);
+            Draw.SetLineColor(100, 100, 100);
             Draw.Line(20, 600, 30, 530);
             Draw.SetLineSize(5);
             Draw.Line(80, 480, 30, 530);
@@ -247,6 +215,8 @@ namespace MohawkGame2D
             Draw.Line(640, 540, 520, 550);
             Draw.Line(500, 600, 520, 550);
 
+
+            Draw.SetLineColor(225, 190, 69);
             Draw.Line(200, 40, 340, 60);
             Draw.Line(260, 20, 200, 40);
             Draw.Line(340, 60, 450, 50);
@@ -262,124 +232,14 @@ namespace MohawkGame2D
             Draw.Line(200, 40, 100, 100);
             Draw.Line(100, 100, 80, 150);
 
-            //wall decore
-            Draw.SetLineSize(0);
-            Draw.SetFillColor(220, 50, 50);
-            Draw.Triangle(80, 150, 20, 130, 80, 100);
-            Draw.Rectangle(80, 120, 90, 20);
-
-            Draw.SetFillColor(200, 50, 50);
-            Draw.Circle(200, 129, 10);
-            Draw.Circle(230, 132, 10);
-            Draw.Circle(245, 135, 10);
-            Draw.Circle(270, 180, 10);
-            Draw.Circle(290, 230, 10);
-
-            Draw.Circle(290, 270, 50);
-            Draw.Circle(290, 300, 40);
-            Draw.Circle(290, 330, 30);
-            Draw.Circle(290, 390, 20);
-            Draw.Circle(290, 420, 10);
-            Draw.Circle(290, 450, 5);
-            Draw.Circle(300, 350, 20);
-            Draw.Circle(310, 230, 30);
-            Draw.Circle(250, 320, 40);
-
-            Draw.Circle(80, 147, 5);
-            Draw.Circle(85, 145, 5);
-            Draw.Circle(90, 145, 5);
-            Draw.Circle(70, 145, 5);
+            //draw textures
 
 
+            Graphics.Draw(Paperpals, 0, 0);
 
-            //paperpals
-            //body
-            Draw.SetFillColor(255, 255, 255);
-            Draw.Circle(500, 100, 50);
-            Draw.Circle(500, 180, 50);
-            Draw.SetFillColor(255, 0, 0);
-            Draw.Rectangle(470, 210, 20, 100);
-            Draw.Rectangle(510, 210, 20, 100);
-            Draw.SetFillColor(0, 0, 255);
-            Draw.Rectangle(535, 160, 20, 100);
-            Draw.Rectangle(445, 160, 20, 100);
-            Draw.SetFillColor(0, 0, 0);
-            Draw.Circle(500, 160, 5);
-            Draw.Circle(500, 170, 4);
-            Draw.Circle(500, 180, 3);
-            //pins
-            Draw.SetFillColor(100, 150, 130);
-            Draw.Circle(480, 220, 5);
-            Draw.Circle(520, 220, 5);
-            Draw.Circle(545, 170, 5);
-            Draw.Circle(455, 170, 5);
-            //face
-            Draw.SetLineSize(2);
-            Draw.SetFillColor(255, 255, 255);
-            Draw.Circle(500, 110, 30);
-            Draw.SetLineSize(0);
-            Draw.SetFillColor(255, 255, 255);
-            Draw.Rectangle(470, 65, 60, 40);
-            Draw.SetLineSize(2);
-            Draw.Line(470, 110, 530, 110);
-            Draw.SetFillColor(255, 255, 255);
-            Draw.Circle(480, 90, 10);
-            Draw.Circle(520, 95, 10);
-            Draw.SetFillColor(0, 0, 0);
-            Draw.Circle(480, 90, 3);
-            Draw.Circle(520, 95, 3);
-            Draw.SetLineSize(0);
-            Draw.SetFillColor(255, 0, 0);
-            Draw.Circle(500, 100, 6);
+            Graphics.Draw(Blood, 0, 0);
 
-
-            //body
-            Draw.SetLineSize(0);
-            Draw.SetFillColor(155, 150, 155);
-            Draw.Rectangle(720, 10, 20, 60);
-            Draw.Rectangle(720, 10, 60, 20);
-            Draw.Rectangle(620, 60, 60, 20);
-            Draw.Rectangle(620, 60, 20, 60);
-            Draw.SetFillColor(245, 255, 245);
-            Draw.Circle(700, 100, 50);
-            Draw.Circle(700, 180, 50);
-            Draw.SetFillColor(115, 100, 115);
-            Draw.Rectangle(670, 210, 20, 100);
-            Draw.Rectangle(710, 210, 20, 100);
-            Draw.SetFillColor(115, 100, 255);
-            Draw.Rectangle(735, 160, 20, 100);
-            Draw.Rectangle(645, 160, 20, 100);
-            Draw.SetFillColor(0, 0, 0);
-            Draw.Triangle(700, 150, 680, 160, 705, 160);
-            Draw.Triangle(720, 150, 700, 160, 715, 160);
-            Draw.Circle(700, 155, 6);
-            Draw.Circle(700, 170, 4);
-            Draw.Circle(700, 180, 3);
-            //pins
-            Draw.SetFillColor(100, 150, 130);
-            Draw.Circle(680, 220, 5);
-            Draw.Circle(720, 220, 5);
-            Draw.Circle(745, 170, 5);
-            Draw.Circle(655, 170, 5);
-            //face
-            Draw.SetLineSize(2);
-            Draw.SetFillColor(245, 255, 245);
-            Draw.Circle(700, 110, 30);
-            Draw.SetLineSize(0);
-            Draw.SetFillColor(245, 255, 245);
-            Draw.Rectangle(670, 65, 60, 40);
-            Draw.SetLineSize(2);
-            Draw.Line(670, 110, 730, 110);
-            Draw.SetFillColor(0, 0, 0);
-            Draw.Circle(680, 90, 10);
-            Draw.Circle(720, 95, 10);
-            Draw.SetFillColor(245, 255, 245);
-            Draw.Circle(680, 90, 3);
-            Draw.Circle(720, 95, 3);
-            Draw.SetFillColor(0, 0, 0);
-            Draw.Rectangle(675, 95, 10, 45);
-            Draw.Rectangle(715, 100, 10, 25);
-
+            //Graphics.Draw(Shading, 0, 0);
 
         }
     }
