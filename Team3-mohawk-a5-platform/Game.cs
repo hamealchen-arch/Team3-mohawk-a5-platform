@@ -24,9 +24,12 @@ namespace MohawkGame2D
         bool invincibility = false; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
         bool visible_box = false; //SET THIS TO TRUE IF YOU WANT TO GET NOTFIED WHEN YOU GO OUT OF BOUNDS
 
+        int jumpscare_timer = 0;
+        bool being_jumped = false;
+
         int warning = 100;
 
-
+        Jumpscare jumpscare = new Jumpscare();
         public void Setup()
         {
             Window.SetTitle("One Maze at Fredrooms 🐻");
@@ -34,6 +37,8 @@ namespace MohawkGame2D
             Window.SetSize(1200, 800);
 
             background.Setup();
+
+            jumpscare.Setup();
         }
 
         /// <summary>
@@ -43,11 +48,30 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(222, 199, 99); //yellow backrooms background because yes 🤑🚢🎅🏾(we can change this later)(keep)
 
-            background.Update();
 
-            Moist_Carpet();
-            The_Player(locX, locY);
-            Collision_Detection();
+            if (being_jumped == false)
+            {
+
+                background.Update();
+
+                Moist_Carpet();
+                The_Player(locX, locY);
+                Collision_Detection();
+            }
+
+            if (being_jumped == true)
+            {
+                jumpscare_timer++;
+                if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
+                {
+                    jumpscare.Update();
+                }
+                else if (jumpscare_timer > 300)
+                {
+                    being_jumped = false;
+                    jumpscare_timer = 0;
+                }
+            }
 
 
 
@@ -233,6 +257,9 @@ namespace MohawkGame2D
                 {
                     locX = 26;
                     locY = 26;
+
+                    
+                    being_jumped = true;
                 }
             }
 
