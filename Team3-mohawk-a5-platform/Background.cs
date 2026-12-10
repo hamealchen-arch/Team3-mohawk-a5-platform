@@ -330,6 +330,10 @@ namespace MohawkGame2D
             //breaks background to trun black
             //Graphics.Draw(Shading, 0, 0);
 
+            Draw.SetLineSize(0);
+            Draw.SetFillColor(0, 0, 0, 95);
+            Draw.Rectangle(0, 0, 1200, 800);
+
         }
     }
 

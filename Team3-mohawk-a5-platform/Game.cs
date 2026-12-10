@@ -131,7 +131,7 @@ namespace MohawkGame2D
             Draw.SetFillColor(0, 0, 0);
             Draw.Rectangle(495, 600, 510, 500);
 
-            Draw.SetFillColor(172, 149, 49); //brown moist carpet
+            Draw.SetFillColor(182, 159, 49); //brown moist carpet
             Draw.SetLineSize(0); //removes outline
             
 
