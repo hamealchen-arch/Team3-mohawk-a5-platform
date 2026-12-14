@@ -14,9 +14,7 @@ namespace MohawkGame2D
 
         public void Setup()
         {
-            //test
         }
-
 
         public void update()
         {
