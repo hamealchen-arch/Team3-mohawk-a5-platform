@@ -29,10 +29,10 @@ namespace MohawkGame2D
 
         int warning = 100;
 
-        int background_noise_timer = 0;
 
         Jumpscare jumpscare = new Jumpscare();
         Sounds sounds = new Sounds();
+
         //Music ambience = Audio.LoadMusic("");
         //Sound jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
         public void Setup()
@@ -43,7 +43,9 @@ namespace MohawkGame2D
 
             background.Setup();
 
-            
+            jumpscare.Setup();
+
+            sounds.Setup();
             
 
         }
@@ -57,12 +59,10 @@ namespace MohawkGame2D
 
             if (Audio.IsPlaying(sounds.background) == false)
             {
-                Audio.SetVolume(sounds.background, 0.9f);
+                Audio.SetVolume(sounds.background, 1);
                 sounds.Playbg();
-                Console.WriteLine("background music started");
-                background_noise_timer++;
+                Console.WriteLine("background music either started or is replaying");
             }
-            //sounds.Playbg();
 
             if (being_jumped == false)
             {
@@ -76,12 +76,15 @@ namespace MohawkGame2D
 
             if (being_jumped == true)
             {
-                //sounds.Update();
-                //Audio.Play(jumpscares);
                 jumpscare_timer++;
+                if (jumpscare_timer == 3)
+                {
+                    Audio.SetVolume(sounds.jumpscares, 1);
+                    sounds.Playjumpscare(); //PLAYS JUMPSCARE SOUND ONCE ON FRAME3
+                }
                 if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
                 {
-                    jumpscare.Update();
+                    jumpscare.Update(); //Still-Freddy image
                     
                 }
                 else if (jumpscare_timer > 300)

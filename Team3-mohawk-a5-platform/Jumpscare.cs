@@ -14,6 +14,7 @@ namespace MohawkGame2D
 
         public void Update()
         {
+            Console.WriteLine("BOOOO!!!");
             Graphics.Draw(FREDDY, 0, 0);
         }
 
