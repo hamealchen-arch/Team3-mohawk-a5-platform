@@ -110,7 +110,7 @@ namespace MohawkGame2D
                 Console.WriteLine("trudge tortoise");
                 sprinting = false;
             }
-            
+
 
             if (sprinting == true)
             {
