@@ -37,6 +37,9 @@
     <None Update="Assets\FREDDY.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Assets\FREDDY2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Assets\more blood.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
