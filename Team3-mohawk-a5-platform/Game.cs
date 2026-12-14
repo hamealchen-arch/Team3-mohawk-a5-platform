@@ -12,6 +12,8 @@ namespace MohawkGame2D
     public class Game
     {
         Background background = new Background();
+
+        Fun fun = new Fun();
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -46,6 +48,7 @@ namespace MohawkGame2D
             sounds.Setup();
             //jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
 
+            fun.Setup();
         }
 
         /// <summary>
