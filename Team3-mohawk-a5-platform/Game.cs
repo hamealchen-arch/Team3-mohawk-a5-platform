@@ -33,7 +33,8 @@ namespace MohawkGame2D
 
         Jumpscare jumpscare = new Jumpscare();
         Sounds sounds = new Sounds();
-        Sound jumpscares;
+        //Music ambience = Audio.LoadMusic("");
+        //Sound jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
         public void Setup()
         {
             Window.SetTitle("One Maze at Fredrooms 🐻");
@@ -42,9 +43,8 @@ namespace MohawkGame2D
 
             background.Setup();
 
-            jumpscare.Setup();
-            sounds.Setup();
-            //jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
+            
+            
 
         }
 
@@ -55,14 +55,12 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(222, 199, 99); //yellow backrooms background because yes 🤑🚢🎅🏾(we can change this later)(keep)
 
-            if (Audio.IsPlaying(sounds.background) == false && background_noise_timer <= 0)
+            if (Audio.IsPlaying(sounds.background) == false)
             {
                 Audio.SetVolume(sounds.background, 0.9f);
-                Audio.Play(sounds.background);
+                sounds.Playbg();
                 Console.WriteLine("background music started");
                 background_noise_timer++;
-
-
             }
             //sounds.Playbg();
 
@@ -79,7 +77,7 @@ namespace MohawkGame2D
             if (being_jumped == true)
             {
                 //sounds.Update();
-                Audio.Play(jumpscares);
+                //Audio.Play(jumpscares);
                 jumpscare_timer++;
                 if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
                 {

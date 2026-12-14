@@ -25,6 +25,9 @@
     <None Update="Assets\3-22. Item.mp3">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Assets\Backgroundaudio.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Assets\blood.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
