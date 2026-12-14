@@ -126,7 +126,7 @@ namespace MohawkGame2D
                 if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 2;
             }
 
-
+            Win();
 
         } //end update
 
@@ -294,6 +294,18 @@ namespace MohawkGame2D
                 console_ticker++;
             }
         } //end collision detection
+
+        public void Win()
+        {
+            if (locX >= 1040 && locY >= 660)
+            {
+                Draw.SetFillColor(222, 199, 99);
+                Draw.Rectangle(0, 0, 1200, 800);
+                Text.Size = 100;
+                Text.Draw("YOU WIN!", 400, 400);
+                sounds.Playwin();
+            }
+        }
 
     }
 
