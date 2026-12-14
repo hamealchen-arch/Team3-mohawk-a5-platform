@@ -26,6 +26,7 @@ namespace MohawkGame2D
 
             Shading = Graphics.LoadTexture("Assets/shading.png");
 
+            //test
         }
 
         /// <summary>
