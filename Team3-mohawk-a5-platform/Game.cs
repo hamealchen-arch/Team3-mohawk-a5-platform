@@ -36,6 +36,8 @@ namespace MohawkGame2D
         Jumpscare jumpscare = new Jumpscare();
         Sounds sounds = new Sounds();
         Sound jumpscares;
+
+        Texture2D Butter;
         public void Setup()
         {
             Window.SetTitle("One Maze at Fredrooms 🐻");
@@ -129,7 +131,7 @@ namespace MohawkGame2D
                 if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 2;
             }
 
-
+            Win();
 
         } //end update
 
@@ -297,6 +299,21 @@ namespace MohawkGame2D
                 console_ticker++;
             }
         } //end collision detection
+
+        public void Win()
+        {
+            if (locX >= 1040 && locY >= 660)
+            {
+                Draw.SetFillColor(222, 199, 99);
+                Draw.Rectangle(0, 0, 1200, 800);
+                Butter = Graphics.LoadTexture("Assets/Butter.png");
+                Graphics.Draw(Butter, 0, 0);
+                Text.Size = 100;
+                Text.Color = Color.White;
+                Text.Draw("YOU WIN!", 400, 400);
+                sounds.Playwin();
+            }
+        }
 
     }
 

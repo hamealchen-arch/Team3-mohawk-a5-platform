@@ -9,7 +9,7 @@ namespace MohawkGame2D
         Texture2D FREDDY;
         public void Setup()
         {
-            FREDDY = Graphics.LoadTexture("Assets/FREDDY.png");
+            FREDDY = Graphics.LoadTexture("Assets/FREDDY2.png");
         }
 
         public void Update()
