@@ -75,7 +75,6 @@ namespace MohawkGame2D
             {
 
                 background.Update();
-                fun.update();
 
                 Moist_Carpet();
                 The_Player(locX, locY);
@@ -191,6 +190,15 @@ namespace MohawkGame2D
 
             Draw.SetFillColor(111 - warning, 111 + warning, 11, 127);
             Draw.Rectangle(500, 700, 500, 500);
+
+
+            //conrol instructions
+            Text.Color = Color.White;
+            Text.Size = 40;
+            Text.Draw("MOVE, w,a,s,d", 530, 620);
+            Text.Draw("SPRINT, left-shift", 530, 660);
+
+            fun.update();
 
         } //end moist carpet
 
