@@ -114,6 +114,7 @@ namespace MohawkGame2D
 
             if (sprinting == true)
             {
+                Text.Color = Color.Green;
                 Text.Size = 50;
                 Text.Draw("Toggle Sprint: ON", 520, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 6;
@@ -123,6 +124,7 @@ namespace MohawkGame2D
             }
             else if (sprinting == false)
             {
+                Text.Color = Color.Red;
                 Text.Size = 40;
                 Text.Draw("Toggle Sprint: OFF", 570, 750);
                 if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 2;
@@ -189,7 +191,7 @@ namespace MohawkGame2D
 
 
             Draw.SetFillColor(111 - warning, 111 + warning, 11, 127);
-            Draw.Rectangle(500, 700, 500, 500);
+            Draw.Rectangle(500, 610, 500, 500);
 
 
             //conrol instructions
