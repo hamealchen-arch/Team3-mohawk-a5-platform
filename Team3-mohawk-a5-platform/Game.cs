@@ -45,6 +45,7 @@ namespace MohawkGame2D
             jumpscare.Setup();
             sounds.Setup();
             //jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
+
         }
 
         /// <summary>
