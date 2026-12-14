@@ -34,6 +34,8 @@ namespace MohawkGame2D
         Jumpscare jumpscare = new Jumpscare();
         Sounds sounds = new Sounds();
         Sound jumpscares;
+
+        Texture2D Butter;
         public void Setup()
         {
             Window.SetTitle("One Maze at Fredrooms 🐻");
@@ -301,7 +303,10 @@ namespace MohawkGame2D
             {
                 Draw.SetFillColor(222, 199, 99);
                 Draw.Rectangle(0, 0, 1200, 800);
+                Butter = Graphics.LoadTexture("Assets/Butter.png");
+                Graphics.Draw(Butter, 0, 0);
                 Text.Size = 100;
+                Text.Color = Color.White;
                 Text.Draw("YOU WIN!", 400, 400);
                 sounds.Playwin();
             }
