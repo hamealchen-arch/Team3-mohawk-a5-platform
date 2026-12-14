@@ -75,6 +75,7 @@ namespace MohawkGame2D
             {
 
                 background.Update();
+                fun.update();
 
                 Moist_Carpet();
                 The_Player(locX, locY);
@@ -138,11 +139,22 @@ namespace MohawkGame2D
 
         public void Moist_Carpet() //this is a function that builds carpets, based on concept
         {
-            Draw.SetFillColor(172, 149, 49); //brown moist carpet
-            Draw.SetLineSize(1); //removes outline
-            
+            //comupter screen
+            Draw.SetLineColor(25, 25, 25);
+            Draw.SetFillColor(25, 25, 25);
+            Draw.Rectangle(530, 605, 510, 500);
+            Draw.Rectangle(525, 604, 510, 500);
+            Draw.Rectangle(520, 603, 510, 500);
+            Draw.Rectangle(515, 602, 510, 500);
+            Draw.Rectangle(510, 601, 510, 500);
+            Draw.SetLineColor(50, 50, 50);
+            Draw.SetFillColor(0, 0, 0);
+            Draw.Rectangle(495, 600, 510, 500);
 
-            
+            Draw.SetFillColor(182, 159, 49); //brown moist carpet
+            Draw.SetLineSize(0); //removes outline
+
+
             //location_XY, size_XY
 
             Draw.Rectangle(0, 0, 150, 150); //starting top-left square ⭐
