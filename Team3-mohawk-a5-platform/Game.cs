@@ -17,9 +17,9 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
-        int locX = 50; //MEANS THE LOCATION ON THE X-AXIS
-        int locY = 50; //MEANS THE LOCATION ON THE Y-AXIS
-        int player_size = 20; //set the player size in px
+        int locX = 40; //MEANS THE LOCATION ON THE X-AXIS
+        int locY = 40; //MEANS THE LOCATION ON THE Y-AXIS
+        int player_size = 26; //set the player size in px (16 - 26px recommended)
         int console_ticker = 1; //Tickers up
         int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
         bool sprinting = false; //makes player run twice faster if set to true (aka pressing left-shift)
@@ -49,7 +49,7 @@ namespace MohawkGame2D
             fun.Setup(); //play on max volume! Or these would be too quiet.
             Audio.SetVolume(sounds.background, 0.025f);
             Audio.SetVolume(sounds.win, 0.1f);
-            Audio.SetVolume(sounds.jumpscares, 0.005f);
+            Audio.SetVolume(sounds.jumpscares, 0.013f);
 
         }
 
@@ -241,7 +241,7 @@ namespace MohawkGame2D
 
             if //Welcome to hell. Essentially this code checks if the player is NOT only touching the funny moist carpets
                 ( 
-                (locX >= -13 && locY >= -13 && locX <= 150-player_size && locY <= 150-player_size) == false //if player NOT in starting cubby
+                (locX >= -25 && locY >= -25 && locX <= 150-player_size && locY <= 150-player_size) == false //if player NOT in starting cubby
                 &&
                 (locX >= 50 && locY >= 150-player_size && locX <= 150-player_size && locY <= 150) == false //if player NOT between 1/2
                 &&
@@ -339,7 +339,7 @@ namespace MohawkGame2D
 
         public void Win()
         {
-            if (locX >= 1040 && locY >= 660 && win_timer <= 666 && win_timer != -9999)
+            if (locX >= 1040 && locY >= 707 && win_timer <= 666 && win_timer != -9999)
             {
                 Draw.SetFillColor(222, 199, 99);
                 Draw.Rectangle(0, 0, 1200, 800);
@@ -357,10 +357,10 @@ namespace MohawkGame2D
                 }
                 win_timer++;
             }
-            else if (locX >= 1040 && locY >= 660 && win_timer > 666) //just some code that does nothing, don't worry
+            else if (locX >= 1040 && locY >= 707 && win_timer > 666) //just some code that does nothing, don't worry
             {
                 Console.WriteLine("JUST KIDDING!!!");
-                Audio.SetVolume(sounds.jumpscares, 1);
+                Audio.SetVolume(sounds.jumpscares, 0.666f);
                 intense = true;
                 being_jumped = true;
                 win_timer = -9999;
