@@ -23,7 +23,7 @@ namespace MohawkGame2D
         int console_ticker = 1; //Tickers up
         int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
         bool sprinting = false;
-        bool invincibility = true; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
+        bool invincibility = false; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
         bool visible_box = false; //SET THIS TO TRUE IF YOU WANT TO GET NOTFIED WHEN YOU GO OUT OF BOUNDS
 
         int jumpscare_timer = 0;
@@ -79,13 +79,16 @@ namespace MohawkGame2D
 
             if (being_jumped == true)
             {
-                //sounds.Update();
-                sounds.Playjumpscare();
                 jumpscare_timer++;
+                if (jumpscare_timer == 3)
+                {
+                    Audio.SetVolume(sounds.jumpscares, 1);
+                    sounds.Playjumpscare(); //PLAYS JUMPSCARE SOUND ONCE ON FRAME3
+                }
                 if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
                 {
-                    jumpscare.Update();
-                    
+                    jumpscare.Update(); //Still-Freddy image
+
                 }
                 else if (jumpscare_timer > 300)
                 {
