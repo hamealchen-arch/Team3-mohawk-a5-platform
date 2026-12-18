@@ -66,7 +66,6 @@ namespace MohawkGame2D
                 Console.WriteLine("background music started");
 
             }
-            //sounds.Playbg();
 
             if (being_jumped == false)
             {
