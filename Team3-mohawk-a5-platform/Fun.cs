@@ -32,7 +32,8 @@ namespace MohawkGame2D
 
 
             Text.Color = Color.Magenta;
-            Text.Draw("HAVE FUN", 530, 700);
+            Text.Size = 40;
+            Text.Draw("HAVE FUN", 530, 710);
         }
 
     }

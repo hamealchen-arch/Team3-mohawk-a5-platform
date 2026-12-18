@@ -206,11 +206,14 @@ namespace MohawkGame2D
             Draw.Rectangle(500, 610, 500, 500);
 
 
-            //conrol instructions
+            //control instructions
             Text.Color = Color.White;
-            Text.Size = 40;
-            Text.Draw("MOVE, w,a,s,d", 530, 620);
-            Text.Draw("SPRINT, left-shift", 530, 660);
+            Text.Size = 30;
+            Text.Draw("MOVE: w,a,s,d", 530, 640);
+            Text.Draw("SPRINT: left-shift", 530, 670);
+            Text.Size = 20;
+            Text.Color = Color.Red;
+            Text.Draw("*WARNING GAME CONTAINS LOUD SOUNDS!", 570, 615);
 
             fun.update();
 
@@ -236,7 +239,7 @@ namespace MohawkGame2D
         public void Collision_Detection()
         { //name misleading, more like "collision *UN*detection"
 
-            if //Welcome to hell. Essentially this spaghetti code checks if the player is NOT only touching the funny moist carpets
+            if //Welcome to hell. Essentially this code checks if the player is NOT only touching the funny moist carpets
                 ( 
                 (locX >= -13 && locY >= -13 && locX <= 150-player_size && locY <= 150-player_size) == false //if player NOT in starting cubby
                 &&
