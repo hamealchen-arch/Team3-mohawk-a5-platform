@@ -13,27 +13,34 @@ namespace MohawkGame2D
 
         public void Setup()
         {
-            jumpscares = Audio.LoadSound ("Assets/07.Jumpscare (Fredbear).mp3");
-            background = Audio.LoadMusic("Assets/Erie Ambience largesca.mp3");
-            win = Audio.LoadSound("Assets/3-22.Item.mp3");
+            jumpscares = Audio.LoadSound("Assets/Fredbear.wav");
+            background = Audio.LoadMusic("Assets/Backgroundaudio.wav");
+            win = Audio.LoadSound("Assets/win.wav");
+            Console.WriteLine("loaded? prob not but pls");
         }
 
 
         public void Update()
         {
-            Audio.Play(jumpscares);
-
-
+            //ts should be empty
         }
 
         public void Playbg()
         {
             Audio.Play(background);
+            Console.WriteLine("bg");
         }
 
         public void Playwin()
         {
             Audio.Play(win);
+            Console.WriteLine("win");
+        }
+
+        public void Playjumpscare()
+        {
+            Audio.Play(jumpscares);
+            Console.WriteLine("BOO");
         }
 
     }

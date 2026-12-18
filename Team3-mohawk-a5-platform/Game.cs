@@ -23,19 +23,17 @@ namespace MohawkGame2D
         int console_ticker = 1; //Tickers up
         int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
         bool sprinting = false;
-        bool invincibility = false; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
+        bool invincibility = true; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
         bool visible_box = false; //SET THIS TO TRUE IF YOU WANT TO GET NOTFIED WHEN YOU GO OUT OF BOUNDS
 
         int jumpscare_timer = 0;
         bool being_jumped = false;
 
-        int warning = 100;
+        int warning = 100; //turns the box red when player out of bounds (for debugging)
 
-        int background_noise_timer = 0;
 
         Jumpscare jumpscare = new Jumpscare();
         Sounds sounds = new Sounds();
-        Sound jumpscares;
 
         Texture2D Butter;
         public void Setup()
@@ -47,8 +45,9 @@ namespace MohawkGame2D
             background.Setup();
 
             jumpscare.Setup();
+
             sounds.Setup();
-            //jumpscares = Audio.LoadSound("Assets/07.Jumpscare (Fredbear).mp3");
+            Console.WriteLine("ok set up atleast...");
 
             fun.Setup();
         }
@@ -60,13 +59,11 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(222, 199, 99); //yellow backrooms background because yes 🤑🚢🎅🏾(we can change this later)(keep)
 
-            if (Audio.IsPlaying(sounds.background) == false && background_noise_timer <= 0)
+            if (Audio.IsPlaying(sounds.background) == false)
             {
-                Audio.SetVolume(sounds.background, 0.9f);
-                Audio.Play(sounds.background);
+                Audio.SetVolume(sounds.background, 1);
+                sounds.Playbg();
                 Console.WriteLine("background music started");
-                background_noise_timer++;
-
 
             }
             //sounds.Playbg();
@@ -84,7 +81,7 @@ namespace MohawkGame2D
             if (being_jumped == true)
             {
                 //sounds.Update();
-                Audio.Play(jumpscares);
+                sounds.Playjumpscare();
                 jumpscare_timer++;
                 if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
                 {
