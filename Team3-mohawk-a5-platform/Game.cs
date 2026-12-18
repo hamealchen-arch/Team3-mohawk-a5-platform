@@ -339,7 +339,7 @@ namespace MohawkGame2D
 
         public void Win()
         {
-            if (locX >= 1040 && locY >= 707 && win_timer <= 666 && win_timer != -9999)
+            if (locX >= 1040 && locY >= 666 && win_timer <= 666 && win_timer != -9999)
             {
                 Draw.SetFillColor(222, 199, 99);
                 Draw.Rectangle(0, 0, 1200, 800);
@@ -357,7 +357,7 @@ namespace MohawkGame2D
                 }
                 win_timer++;
             }
-            else if (locX >= 1040 && locY >= 707 && win_timer > 666) //just some code that does nothing, don't worry
+            else if (locX >= 1040 && locY >= 666 && win_timer > 666) //just some code that does nothing, don't worry
             {
                 Console.WriteLine("JUST KIDDING!!!");
                 Audio.SetVolume(sounds.jumpscares, 0.666f);
