@@ -22,14 +22,15 @@ namespace MohawkGame2D
         int player_size = 20; //set the player size in px
         int console_ticker = 1; //Tickers up
         int console_cooldown = 15; //This is how many frames must run before the console writes, inorder to not spam the console
-        bool sprinting = false;
+        bool sprinting = false; //makes player run twice faster if set to true (aka pressing left-shift)
         bool invincibility = false; //SET THIS TO TRUE IF YOU WANT INVINCIBILITY
         bool visible_box = false; //SET THIS TO TRUE IF YOU WANT TO GET NOTFIED WHEN YOU GO OUT OF BOUNDS
-
-        int jumpscare_timer = 0;
-        bool being_jumped = false;
-
+        int jumpscare_timer = 0; //freddy will jump at you for 5 seconds
+        bool being_jumped = false; //handles code that involves freddy jumping at you
         int warning = 100; //turns the box red when player out of bounds (for debugging)
+        bool WINNER = false; //sets to true if the player WINS!!!! 🧈
+        int win_timer = 0; //how long the player is on the win screen. does "nothing" ;)
+        bool intense = false; //hmm... this seems unnecessary
 
 
         Jumpscare jumpscare = new Jumpscare();
@@ -43,13 +44,13 @@ namespace MohawkGame2D
             Window.SetSize(1200, 800);
 
             background.Setup();
-
             jumpscare.Setup();
-
             sounds.Setup();
-            Console.WriteLine("ok set up atleast...");
+            fun.Setup(); //play on max volume! Or these would be too quiet.
+            Audio.SetVolume(sounds.background, 0.025f);
+            Audio.SetVolume(sounds.win, 0.1f);
+            Audio.SetVolume(sounds.jumpscares, 0.005f);
 
-            fun.Setup();
         }
 
         /// <summary>
@@ -61,7 +62,6 @@ namespace MohawkGame2D
 
             if (Audio.IsPlaying(sounds.background) == false)
             {
-                Audio.SetVolume(sounds.background, 1);
                 sounds.Playbg();
                 Console.WriteLine("background music started");
 
@@ -79,21 +79,23 @@ namespace MohawkGame2D
 
             if (being_jumped == true)
             {
-                jumpscare_timer++;
+                if (jumpscare_timer != -9999) jumpscare_timer++;
+                Audio.SetVolume(sounds.background, 0); //temporary mutes bg audio while freddy is jumping you
                 if (jumpscare_timer == 3)
                 {
-                    Audio.SetVolume(sounds.jumpscares, 1);
                     sounds.Playjumpscare(); //PLAYS JUMPSCARE SOUND ONCE ON FRAME3
                 }
-                if (jumpscare_timer >= 0 && jumpscare_timer <= 300)
-                {
-                    jumpscare.Update(); //Still-Freddy image
-
-                }
+                if (jumpscare_timer >= 0 && jumpscare_timer <= 200) jumpscare.Update(false, intense); //Shaking image, when stop shaking is "false"
+                if (jumpscare_timer >= 201 && jumpscare_timer <= 300) jumpscare.Update(true, intense); //Still-Freddy image, when stop shaking is "true"
                 else if (jumpscare_timer > 300)
                 {
-                    being_jumped = false;
-                    jumpscare_timer = 0;
+                    if (WINNER == false)
+                    {
+                        being_jumped = false;
+                        jumpscare_timer = 0;
+                    }
+                    else jumpscare_timer = -9999; 
+                    Audio.SetVolume(sounds.background, 0.025f);
                 }
             }
 
@@ -111,28 +113,39 @@ namespace MohawkGame2D
             }
 
 
-            if (sprinting == true)
+            if (being_jumped == false && WINNER == false) //CODE RELATING TO MOVEMENT IF UR NOT BEING JUMPED BY FREDDY (or won)
             {
-                Text.Color = Color.Green;
-                Text.Size = 50;
-                Text.Draw("Toggle Sprint: ON", 520, 750);
-                if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 6;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 6;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 6;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 6;
-            }
-            else if (sprinting == false)
-            {
-                Text.Color = Color.Red;
-                Text.Size = 40;
-                Text.Draw("Toggle Sprint: OFF", 570, 750);
-                if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 2;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 2;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 2;
-                if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 2;
+                
+                if (sprinting == true)
+                {
+                    Text.Color = Color.Green;
+                    Text.Size = 50;
+                    Text.Draw("Toggle Sprint: ON", 520, 750);
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 4;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 4;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 4;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 4;
+                }
+                else if (sprinting == false)
+                {
+                    Text.Color = Color.Red;
+                    Text.Size = 40;
+                    Text.Draw("Toggle Sprint: OFF", 570, 750);
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.W)) locY -= 2;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.A)) locX -= 2;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.S)) locY += 2;
+                    if (Input.IsKeyboardKeyDown(KeyboardKey.D)) locX += 2;
+                }
+
             }
 
             Win();
+
+
+
+
+
+
 
         } //end update
 
@@ -323,7 +336,7 @@ namespace MohawkGame2D
 
         public void Win()
         {
-            if (locX >= 1040 && locY >= 660)
+            if (locX >= 1040 && locY >= 660 && win_timer <= 666 && win_timer != -9999)
             {
                 Draw.SetFillColor(222, 199, 99);
                 Draw.Rectangle(0, 0, 1200, 800);
@@ -332,8 +345,24 @@ namespace MohawkGame2D
                 Text.Size = 100;
                 Text.Color = Color.White;
                 Text.Draw("YOU WIN!", 400, 400);
-                sounds.Playwin();
+                if (WINNER == false)
+                {
+                    Audio.SetVolume(sounds.background, 0);
+                    sounds.Playwin();
+                    WINNER = true;
+                    
+                }
+                win_timer++;
             }
+            else if (locX >= 1040 && locY >= 660 && win_timer > 666) //just some code that does nothing, don't worry
+            {
+                Console.WriteLine("JUST KIDDING!!!");
+                Audio.SetVolume(sounds.jumpscares, 1);
+                intense = true;
+                being_jumped = true;
+                win_timer = -9999;
+            }
+            
         }
 
     }
